@@ -4,9 +4,9 @@
 
 | 项 | 值 |
 |---|---|
-| 公网地址 | http://43.138.129.208/ |
-| 实例 ID | lhins-q4ul237p（广州 · 2C2G · 50G SSD） |
-| 系统 | OpenCloudOS 9.6 + nginx 1.30.6（宝塔） |
+| 公网地址 | http://118.89.24.104/ （2026-12-04 迁移；旧机 43.138.129.208 / lhins-q4ul237p 已不可用） |
+| 实例 ID | lhins-1rtxezc3（广州三区 · 4C4G · 40G SSD · 3Mbps） |
+| 系统 | OpenCloudOS 9.6 + nginx 1.29.8（宝塔面板自动安装，配置在 `/www/server/nginx/`） |
 | 站点根目录 | `/www/wwwroot/diaolou` |
 | nginx 配置 | `/www/server/panel/vhost/nginx/diaolou.conf` |
 | 访问日志 | `/www/wwwlogs/diaolou.log` |
@@ -42,7 +42,9 @@ git fetch origin main && git checkout -f origin/main
 
 注意：首次执行会覆盖服务器上的文件，确保远端已是最新版本。
 
-> 实测（2026-10-22）服务器出口访问 GitHub 经常超时，`git fetch` 可能卡住失败；此时改用方式三。中转发布时若整目录上传失败，可只打包有变化的文件（本次 5 个文件共 3.3MB 一次成功）。
+> 实测（2026-10-22）服务器出口访问 GitHub 经常超时，`git fetch` 可能卡住失败；此时改用方式三。
+>
+> **2026-12-04 新机实测**：`git fetch` 不通但 `curl https://codeload.github.com/cyb8849/3D-DigitalDiaolou/tar.gz/refs/heads/main` 可整仓下载（13MB 压缩包约 2 分钟），解压后 `cp -r` 到站点目录最省事。注意 GitHub raw/tar 返回 LF 换行，md5 与本地 CRLF 工作区不同，比较时用 `git show HEAD:<file> | md5sum` 作基准。
 
 ### 方式三：临时中转（本机无法直连 GitHub 时）
 1. 在 WorkBuddy 里临时发布项目，拿到带 `sharecode` 的链接
