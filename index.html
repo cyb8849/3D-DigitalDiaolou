@@ -31,12 +31,12 @@
   --brass-dk:  #8A7248;
   --txt:   #F0EBE1;
   --txt-2: #A79E8F;
-  --txt-3: #6E6759;
+  --txt-3: #8C8474;
   --warn:  #D98A5A;
   --serif: "Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
   --sans:  -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --ease: cubic-bezier(.22,.61,.36,1);
-  --drawer-w: 452px;
+  --drawer-w: 480px;
 }
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -63,8 +63,8 @@ img{display:block;max-width:100%}
 .vignette{
   position:fixed;inset:0;z-index:2;pointer-events:none;
   background:
-    radial-gradient(125% 92% at 50% 44%,transparent 40%,rgba(10,9,8,.74) 100%),
-    linear-gradient(to bottom,rgba(10,9,8,.9) 0%,transparent 15%,transparent 58%,rgba(10,9,8,.93) 100%);
+    radial-gradient(125% 92% at 50% 44%,transparent 40%,rgba(10,9,8,.55) 100%),
+    linear-gradient(to bottom,rgba(10,9,8,.9) 0%,transparent 8%,transparent 58%,rgba(10,9,8,.93) 100%);
 }
 
 #hotspotLayer{position:fixed;inset:0;z-index:5;pointer-events:none}
@@ -90,7 +90,7 @@ img{display:block;max-width:100%}
   letter-spacing:.15em;line-height:1.25;color:var(--txt);
 }
 .brand p{
-  font-size:10px;letter-spacing:.24em;color:var(--brass);
+  font-size:12px;letter-spacing:.2em;color:var(--brass);
   margin-top:4px;opacity:.88;
 }
 
@@ -115,20 +115,21 @@ img{display:block;max-width:100%}
 }
 .icon-btn:hover{border-color:var(--brass);color:var(--brass-lt)}
 
-/* ── 视角工具条 ──────────────────────────────────────────── */
+/* ── 视角切换（顶栏内的分段控件） ────────────────────────── */
 .hud-views{
-  position:fixed;left:30px;bottom:132px;z-index:20;
-  display:flex;flex-direction:column;gap:5px;
+  display:inline-flex;align-items:center;flex:none;
+  border:1px solid var(--line);border-radius:999px;
+  background:rgba(10,9,8,.5);backdrop-filter:blur(10px);
+  overflow:hidden;
 }
 .view-chip{
-  padding:8px 15px;border:1px solid var(--line-soft);border-radius:2px;
-  background:rgba(10,9,8,.5);backdrop-filter:blur(10px);
-  font-size:11.5px;letter-spacing:.16em;color:var(--txt-3);
-  text-align:left;
-  transition:border-color .22s var(--ease),color .22s var(--ease),background .22s var(--ease);
+  padding:9px 16px;border:none;border-right:1px solid var(--line-soft);
+  font-size:12px;letter-spacing:.12em;color:var(--txt-3);white-space:nowrap;
+  transition:color .22s var(--ease),background .22s var(--ease);
 }
-.view-chip:hover{color:var(--txt);border-color:var(--line)}
-.view-chip.is-on{color:var(--brass-lt);border-color:var(--brass);background:rgba(198,166,106,.11)}
+.view-chip:last-child{border-right:none}
+.view-chip:hover{color:var(--txt)}
+.view-chip.is-on{color:var(--brass-lt);background:rgba(198,166,106,.13)}
 
 /* ── 操作提示 ────────────────────────────────────────────── */
 .hint{
@@ -136,7 +137,7 @@ img{display:block;max-width:100%}
   z-index:20;white-space:nowrap;
   padding:8px 17px;border:1px solid var(--line-soft);border-radius:999px;
   background:rgba(10,9,8,.62);backdrop-filter:blur(10px);
-  font-size:11px;letter-spacing:.18em;color:var(--txt-3);
+  font-size:12px;letter-spacing:.16em;color:var(--txt-3);
   transition:opacity .7s var(--ease);
 }
 .hint.is-off{opacity:0;pointer-events:none}
@@ -164,11 +165,19 @@ img{display:block;max-width:100%}
   letter-spacing:.16em;color:var(--txt);white-space:nowrap;
   transition:color .22s var(--ease);
 }
-.sc-sub{font-size:10.5px;letter-spacing:.18em;color:var(--brass);opacity:.86;white-space:nowrap}
+.sc-sub{font-size:12px;letter-spacing:.14em;color:var(--brass);opacity:.9;white-space:nowrap}
 .sc-count{
   align-self:flex-start;margin-left:6px;
-  font-size:10px;letter-spacing:.22em;color:var(--txt-3);white-space:nowrap;
+  font-size:12px;letter-spacing:.16em;color:var(--txt-3);white-space:nowrap;
 }
+/* 显性的「查看档案」入口：不必再猜楼名可点 */
+.sc-file{
+  flex:none;margin-left:8px;padding:9px 15px;
+  border:1px solid var(--line);border-radius:2px;
+  font-size:12px;letter-spacing:.12em;color:var(--txt-2);white-space:nowrap;
+  transition:border-color .22s var(--ease),color .22s var(--ease),background .22s var(--ease);
+}
+.sc-file:hover{border-color:var(--brass);color:var(--brass-lt);background:rgba(198,166,106,.1)}
 
 /* ── 聚焦模式全局规则 ────────────────────────────────────── */
 body.mode-focus #hotspotLayer{display:none}
@@ -191,8 +200,8 @@ body.mode-focus .timeline{display:none}
   pointer-events:auto;
 }
 .tl-line{
-  position:absolute;left:6%;right:6%;bottom:4px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent);
+  position:absolute;left:10%;right:10%;bottom:4px;height:1px;
+  background:linear-gradient(90deg,var(--line),var(--line));
 }
 .tl-node{
   position:relative;z-index:1;flex:1;
@@ -205,7 +214,7 @@ body.mode-focus .timeline{display:none}
   letter-spacing:.13em;color:var(--txt-2);transition:color .3s var(--ease);
 }
 .tl-year{
-  font-size:10px;letter-spacing:.08em;color:var(--txt-3);
+  font-size:12px;letter-spacing:.06em;color:var(--txt-3);
   margin-top:3px;font-variant-numeric:tabular-nums;transition:color .3s var(--ease);
 }
 .tl-dot{
@@ -226,8 +235,7 @@ body.mode-focus .timeline{display:none}
 /* ── 热点 ────────────────────────────────────────────────── */
 .hotspot{
   position:absolute;transform:translate(-6px,-50%);
-  display:flex;align-items:center;gap:8px;
-  padding:0;pointer-events:auto;
+  display:block;padding:0;pointer-events:auto;
   transition:opacity .3s var(--ease);
   will-change:left,top;
 }
@@ -247,11 +255,19 @@ body.mode-focus .timeline{display:none}
   70%,100%{transform:translate(-50%,-50%) scale(2.7);opacity:0}
 }
 .hs-label{
-  font-size:10.5px;letter-spacing:.09em;white-space:nowrap;
+  position:absolute;left:50%;bottom:calc(100% + 18px + var(--lift,0px));
+  transform:translateX(-50%);
+  font-size:12px;letter-spacing:.08em;white-space:nowrap;
   padding:3px 9px;border-radius:2px;
   border:1px solid var(--line-soft);background:rgba(10,9,8,.74);
   color:var(--txt-2);backdrop-filter:blur(6px);
-  transition:all .25s var(--ease);
+  transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+}
+/* 竖向引线：从标签底部连回锚点；标签被避让抬高时引线同步拉长 */
+.hs-label::after{
+  content:"";position:absolute;left:50%;top:100%;
+  width:1px;height:calc(14px + var(--lift,0px));
+  background:linear-gradient(to bottom,var(--line),rgba(198,166,106,.06));
 }
 .hotspot:hover .hs-dot{background:var(--brass)}
 .hotspot:hover .hs-label{color:var(--brass-lt);border-color:var(--brass);background:rgba(10,9,8,.92)}
@@ -284,7 +300,7 @@ body.mode-focus .timeline{display:none}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .drawer-title p{
-  font-size:10px;letter-spacing:.15em;color:var(--brass);
+  font-size:12px;letter-spacing:.12em;color:var(--brass);
   margin-top:4px;opacity:.82;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
@@ -346,15 +362,15 @@ body.mode-focus .timeline{display:none}
   background:var(--brass);margin-right:9px;vertical-align:middle;
   transform:translateY(-1px);
 }
-.card-note{font-size:10px;letter-spacing:.1em;color:var(--txt-3);white-space:nowrap}
+.card-note{font-size:12px;letter-spacing:.08em;color:var(--txt-3);white-space:nowrap}
 
 .chart{width:100%;display:block;height:auto}
-.chart-axis{font-size:9px;fill:var(--txt-2)}
-.chart-val{font-size:9px;fill:var(--brass-lt);font-family:var(--serif)}
-.chart-label{font-size:9px;fill:var(--txt-3)}
-.chart-legend{font-size:10px;fill:var(--txt-2)}
-.chart-center{font-family:var(--serif);font-size:11px;fill:var(--txt);font-weight:600}
-.chart-center-sub{font-size:8.5px;fill:var(--txt-3)}
+.chart-axis{font-size:11px;fill:var(--txt-2)}
+.chart-val{font-size:11px;fill:var(--brass-lt);font-family:var(--serif)}
+.chart-label{font-size:11px;fill:var(--txt-3)}
+.chart-legend{font-size:11px;fill:var(--txt-2)}
+.chart-center{font-family:var(--serif);font-size:12px;fill:var(--txt);font-weight:600}
+.chart-center-sub{font-size:11px;fill:var(--txt-3)}
 
 /* 保护状态：文字 + 计量条 */
 .stat{padding:11px 0}
@@ -384,7 +400,7 @@ body.mode-focus .timeline{display:none}
   display:flex;flex-wrap:wrap;justify-content:center;gap:16px;
   padding:11px 10px;border-top:1px solid var(--line-soft);
 }
-.legend-item{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--txt-3);letter-spacing:.06em}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--txt-3);letter-spacing:.04em}
 .legend-dot{width:7px;height:7px;border-radius:50%;flex:none}
 
 /* ── 词云：侨乡文化标签 / 侨批高频词 ──────────────────────
@@ -412,7 +428,7 @@ body.mode-focus .timeline{display:none}
 .cloud-legend{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft);
-  font-size:9.5px;letter-spacing:.09em;color:var(--txt-3);
+  font-size:12px;letter-spacing:.06em;color:var(--txt-3);
 }
 .cloud-legend b{font-weight:400;color:var(--brass-lt);letter-spacing:.06em}
 .cloud-scale{display:flex;align-items:center;gap:6px;flex:none}
@@ -436,7 +452,7 @@ body.mode-focus .timeline{display:none}
 }
 .qp-meta{flex:1;min-width:0}
 .qp-meta b{display:block;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--txt)}
-.qp-meta span{display:block;font-size:10.5px;letter-spacing:.05em;color:var(--txt-3);margin-top:4px}
+.qp-meta span{display:block;font-size:12px;letter-spacing:.04em;color:var(--txt-3);margin-top:4px}
 .qp-arrow{color:var(--txt-3);font-size:14px;flex:none;transition:color .25s var(--ease),transform .25s var(--ease)}
 .qp-card:hover .qp-arrow{color:var(--brass);transform:translateX(2px)}
 
@@ -518,7 +534,7 @@ body.mode-focus .timeline{display:none}
   font-family:var(--serif);font-size:19px;font-weight:600;
   letter-spacing:.14em;margin-bottom:6px;
 }
-.modal-box .sub{font-size:10.5px;letter-spacing:.18em;color:var(--brass);margin-bottom:22px}
+.modal-box .sub{font-size:12px;letter-spacing:.14em;color:var(--brass);margin-bottom:22px}
 .modal-box p{font-size:13px;line-height:1.95;color:var(--txt-2);margin-bottom:14px}
 .modal-close-row{display:flex;justify-content:flex-end;margin-top:22px}
 
@@ -544,7 +560,7 @@ body.mode-focus .timeline{display:none}
   50%{transform:translate(-50%,-50%) rotate(45deg) scale(1);opacity:1}
 }
 .boot-t{font-family:var(--serif);font-size:14px;letter-spacing:.34em;color:var(--txt-2)}
-.boot-s{font-size:10px;letter-spacing:.26em;color:var(--txt-3);margin-top:12px}
+.boot-s{font-size:12px;letter-spacing:.22em;color:var(--txt-3);margin-top:12px}
 
 .noscript{
   position:fixed;inset:0;z-index:300;display:grid;place-items:center;
@@ -569,11 +585,9 @@ body.mode-focus .timeline{display:none}
   }
   .scrim.is-on{opacity:1;pointer-events:auto}
   .drawer{border-left:none;width:100%}
-  .hud-views{
-    left:16px;bottom:auto;top:82px;
-    flex-direction:row;gap:5px;
-  }
-  .view-chip{padding:8px 13px;font-size:11px;letter-spacing:.1em}
+  /* 窄屏：视角控件回到顶部独立一行 */
+  .topbar{flex-wrap:wrap;row-gap:10px}
+  .hud-views{order:3;flex:1 0 100%;justify-content:center}
   .hint{bottom:120px}
 }
 
@@ -583,20 +597,19 @@ body.mode-focus .timeline{display:none}
   .brand-mark{width:30px;height:30px}
   .brand-mark::before{width:9px;height:9px}
   .brand h1{font-size:15.5px;letter-spacing:.1em}
-  .brand p{font-size:9px;letter-spacing:.13em;margin-top:3px}
-  .pill{padding:8px 13px;font-size:11px;letter-spacing:.06em}
+  .brand p{font-size:12px;letter-spacing:.08em;margin-top:3px}
+  .pill{padding:8px 13px;font-size:12px;letter-spacing:.04em}
   .icon-btn{width:34px;height:34px;font-size:14px}
   .timeline{padding:22px 12px max(20px,env(safe-area-inset-bottom))}
-  .tl-era{font-size:10.5px;letter-spacing:.06em}
-  .tl-year{font-size:9px;letter-spacing:.02em}
+  .tl-era{font-size:12px;letter-spacing:.04em}
+  .tl-year{font-size:12px;letter-spacing:.01em}
   .tl-meta{margin-bottom:12px}
-  .hud-views{top:74px;left:12px}
-  .view-chip{padding:7px 11px;font-size:10.5px}
+  .view-chip{padding:8px 14px}
   .hint{display:none}
   .showcase{bottom:38px;padding:7px 8px;max-width:calc(100vw - 24px)}
   .sc-main{min-width:0;padding:4px 10px}
   .sc-name{font-size:16px;letter-spacing:.1em}
-  .sc-sub{font-size:9.5px;letter-spacing:.08em}
+  .sc-sub{font-size:12px;letter-spacing:.06em}
   .sc-count{display:none}
   .drawer-body{padding:18px}
   .drawer-head{padding:18px 18px 15px;padding-top:max(18px,env(safe-area-inset-top))}
@@ -606,7 +619,6 @@ body.mode-focus .timeline{display:none}
 }
 
 @media (max-height:560px){
-  .hud-views{bottom:auto;top:76px;flex-direction:row}
   .hint{display:none}
 }
 
@@ -639,6 +651,12 @@ body.mode-focus .timeline{display:none}
       <p>华侨建筑遗产 · 数字化保护与展示</p>
     </div>
   </div>
+  <!-- 视角切换：并入顶栏的分段控件 -->
+  <div class="hud-views" role="group" aria-label="视角切换">
+    <button class="view-chip is-on" data-view="overhead">俯瞰</button>
+    <button class="view-chip" data-view="front">正视</button>
+    <button class="view-chip" data-view="detail">细节</button>
+  </div>
   <nav class="topbar-actions" aria-label="主导航">
     <button class="pill" id="btnFocus" aria-pressed="false">
       <span class="dot-sq" aria-hidden="true"></span><span id="btnFocusLabel">逐楼鉴赏</span>
@@ -650,13 +668,6 @@ body.mode-focus .timeline{display:none}
   </nav>
 </header>
 
-<!-- 视角工具条 -->
-<div class="hud-views" role="group" aria-label="视角切换">
-  <button class="view-chip is-on" data-view="overhead">俯瞰</button>
-  <button class="view-chip" data-view="front">正视</button>
-  <button class="view-chip" data-view="detail">细节</button>
-</div>
-
 <div class="hint" id="hint">拖动旋转 · 滚轮缩放 · 点击光点查看碉楼</div>
 
 <!-- 逐楼鉴赏切换器（聚焦模式专用） -->
@@ -667,6 +678,7 @@ body.mode-focus .timeline{display:none}
     <span class="sc-sub" id="scSub"></span>
   </button>
   <button class="sc-arrow" id="scNext" type="button" aria-label="下一座碉楼">›</button>
+  <button class="sc-file" id="scFile" type="button">查看档案</button>
   <span class="sc-count" id="scCount" aria-hidden="true"></span>
 </div>
 
@@ -862,32 +874,32 @@ body.mode-focus .timeline{display:none}
               <circle cx="62" cy="56" r="17"/><circle cx="62" cy="168" r="17"/>
               <circle cx="238" cy="56" r="17"/><circle cx="238" cy="168" r="17"/>
             </g>
-            <g font-size="9" fill="#F0EBE1" text-anchor="middle" style="font-family:var(--sans)">
-              <text x="62" y="59.5">江活钦</text><text x="62" y="171.5">江梓桥</text>
-              <text x="238" y="59.5">江彰柏</text><text x="238" y="171.5">江瑞莲</text>
+            <g font-size="11" fill="#F0EBE1" text-anchor="middle" style="font-family:var(--sans)">
+              <text x="62" y="60">江活钦</text><text x="62" y="172">江梓桥</text>
+              <text x="238" y="60">江彰柏</text><text x="238" y="172">江瑞莲</text>
             </g>
 
             <!-- 物件 -->
             <g fill="#2E2A22" stroke="#C6A66A" stroke-width="1.1">
-              <circle cx="30" cy="112" r="13"/><circle cx="270" cy="112" r="13"/><circle cx="150" cy="22" r="13"/>
+              <circle cx="30" cy="112" r="17"/><circle cx="270" cy="112" r="17"/><circle cx="150" cy="22" r="17"/>
             </g>
-            <g font-size="8" fill="#A79E8F" text-anchor="middle" style="font-family:var(--sans)">
-              <text x="30" y="115">侨批</text><text x="270" y="115">家书</text><text x="150" y="25">旧照</text>
+            <g font-size="11" fill="#A79E8F" text-anchor="middle" style="font-family:var(--sans)">
+              <text x="30" y="116">侨批</text><text x="270" y="116">家书</text><text x="150" y="26">旧照</text>
             </g>
 
             <!-- 地名 -->
             <g fill="#211F1A" stroke="#8A7248" stroke-width="1.1">
-              <circle cx="115" cy="200" r="13"/><circle cx="185" cy="200" r="13"/>
+              <circle cx="115" cy="200" r="17"/><circle cx="185" cy="200" r="17"/>
             </g>
-            <g font-size="8" fill="#8A8175" text-anchor="middle" style="font-family:var(--sans)">
-              <text x="115" y="203">旧金山</text><text x="185" y="203">加拿大</text>
+            <g font-size="11" fill="#A79E8F" text-anchor="middle" style="font-family:var(--sans)">
+              <text x="115" y="204">旧金山</text><text x="185" y="204">加拿大</text>
             </g>
 
             <!-- 中心 -->
             <circle cx="150" cy="112" r="25" fill="url(#centerGrad)"/>
             <circle cx="150" cy="112" r="31" fill="none" stroke="#C6A66A" stroke-width="0.8" opacity="0.42"/>
-            <text x="150" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#0A0908" style="font-family:var(--serif)">碉楼群</text>
-            <text x="150" y="122" text-anchor="middle" font-size="7" fill="rgba(10,9,8,.7)" style="font-family:var(--sans)">36 座</text>
+            <text x="150" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#0A0908" style="font-family:var(--serif)">碉楼群</text>
+            <text x="150" y="123" text-anchor="middle" font-size="11" fill="rgba(10,9,8,.75)" style="font-family:var(--sans)">36 座</text>
 
             <!-- 可点击热区（透明，覆盖可见元素） -->
             <g class="node-hit" data-type="person" data-id="0" tabindex="0" role="button" aria-label="江活钦">
@@ -903,19 +915,19 @@ body.mode-focus .timeline{display:none}
               <circle cx="238" cy="168" r="19" fill="transparent" stroke="transparent" stroke-width="2"/>
             </g>
             <g class="node-hit" data-type="object" data-id="0" tabindex="0" role="button" aria-label="侨批">
-              <circle cx="30" cy="112" r="15" fill="transparent" stroke="transparent" stroke-width="2"/>
+              <circle cx="30" cy="112" r="19" fill="transparent" stroke="transparent" stroke-width="2"/>
             </g>
             <g class="node-hit" data-type="object" data-id="1" tabindex="0" role="button" aria-label="家书">
-              <circle cx="270" cy="112" r="15" fill="transparent" stroke="transparent" stroke-width="2"/>
+              <circle cx="270" cy="112" r="19" fill="transparent" stroke="transparent" stroke-width="2"/>
             </g>
             <g class="node-hit" data-type="object" data-id="2" tabindex="0" role="button" aria-label="旧照片">
-              <circle cx="150" cy="22" r="15" fill="transparent" stroke="transparent" stroke-width="2"/>
+              <circle cx="150" cy="22" r="19" fill="transparent" stroke="transparent" stroke-width="2"/>
             </g>
             <g class="node-hit" data-type="place" data-id="0" tabindex="0" role="button" aria-label="旧金山">
-              <circle cx="115" cy="200" r="15" fill="transparent" stroke="transparent" stroke-width="2"/>
+              <circle cx="115" cy="200" r="19" fill="transparent" stroke="transparent" stroke-width="2"/>
             </g>
             <g class="node-hit" data-type="place" data-id="1" tabindex="0" role="button" aria-label="加拿大">
-              <circle cx="185" cy="200" r="15" fill="transparent" stroke="transparent" stroke-width="2"/>
+              <circle cx="185" cy="200" r="19" fill="transparent" stroke="transparent" stroke-width="2"/>
             </g>
           </svg>
           <div class="network-legend">
@@ -1090,11 +1102,11 @@ body.mode-focus .timeline{display:none}
      故 rotY≈+45° 让正面朝向观众，而不是把后墙对着镜头
    - 聚焦（逐楼鉴赏）模式恒按真实尺度 1:1 展示 */
 const BUILDING_MODELS = {
-    feijilou:      { url: 'models/feijilou.glb',      overviewScale: 0.34, rotY: Math.PI * 0.25 },
-    yingyangtang:  { url: 'models/yingyangtang.glb',  overviewScale: 0.55, rotY: Math.PI * 0.25 },
-    zhangbaijiashu:{ url: 'models/zhangbaijiashu.glb',overviewScale: 0.62, rotY: Math.PI * 0.25 },
-    ruilianlou:    { url: 'models/ruilianlou.glb?v=20261101', overviewScale: 0.55, rotY: Math.PI * 0.25 },
-    zhangdege:     { url: 'models/zhangdege.glb', overviewScale: 0.34, rotY: Math.PI * 0.12 }
+    feijilou:      { url: 'models/feijilou.glb',      lodUrl: 'models/lod/feijilou.glb?v=20261204',      overviewScale: 0.30, rotY: Math.PI * 0.25 },
+    yingyangtang:  { url: 'models/yingyangtang.glb',  lodUrl: 'models/lod/yingyangtang.glb?v=20261204',  overviewScale: 0.55, rotY: Math.PI * 0.25 },
+    zhangbaijiashu:{ url: 'models/zhangbaijiashu.glb',lodUrl: 'models/lod/zhangbaijiashu.glb?v=20261204',overviewScale: 0.62, rotY: Math.PI * 0.25 },
+    ruilianlou:    { url: 'models/ruilianlou.glb?v=20261101', lodUrl: 'models/lod/ruilianlou.glb?v=20261204', overviewScale: 0.5, rotY: Math.PI * 0.25 },
+    zhangdege:     { url: 'models/zhangdege.glb', lodUrl: 'models/lod/zhangdege.glb?v=20261204', overviewScale: 0.38, rotY: Math.PI * 0.12 }
 };
 
 const qiaopiData = [
@@ -1161,7 +1173,7 @@ const diaolouData = {
         features: "三层半结构，红砖青砖交错斑马纹外墙，楼顶雄鹰浮雕装饰，是洛场村最具特色的碉楼之一",
         story: "由华侨江活钦建造，斑马纹外墙彰显独特建筑风格，楼顶雄鹰象征华侨的远大志向与身份地位，是洛场村独特建筑代表",
         images: ["assets/yingyangtang.webp", "assets/yingyangtang2.webp", "assets/yingyangtang3.webp"],
-        position: { x: -12, y: 7.8, z: -8 }
+        position: { x: -3.5, y: 7.8, z: -12 }
     },
     feijilou: {
         name: "江梓桥楼（飞机楼）",
@@ -1170,7 +1182,7 @@ const diaolouData = {
         features: "三层建筑，机翼形平面布局，欧式门柱设计，阳台壁画精美，体现中西合璧风格",
         story: "民国时期高水平侨乡建筑的代表，飞机造型象征华侨对现代化的追求，是洛场村标志性建筑",
         images: ["assets/feijilou.webp", "assets/feijilou2.webp"],
-        position: { x: 6, y: 6.4, z: 8 }
+        position: { x: -15.4, y: 6.4, z: 7.4 }
     },
     zhangbaijiashu: {
         name: "彰柏家塾",
@@ -1179,7 +1191,7 @@ const diaolouData = {
         features: "书塾与碉楼结合的独特建筑，配有小花园，现为书画工作室使用",
         story: "由旅美华侨江彰柏资助建造，体现华侨重视家乡教育文化传承的理念",
         images: ["assets/zhangbai.webp", "assets/zhangbai2.webp", "assets/zhangbai3.webp"],
-        position: { x: -9, y: 6.5, z: 9 }
+        position: { x: -16.2, y: 6.5, z: -12.4 }
     },
     zhangdege: {
         name: "彰德阁（美成小学钟楼）",
@@ -1188,7 +1200,7 @@ const diaolouData = {
         features: "中西合璧风格钟楼，建筑面积约 53 平方米，兼具实用与装饰功能",
         story: "美成小学地标性建筑，见证华侨热心家乡教育事业的历史，是侨乡文化的重要象征",
         images: ["assets/zhangde.webp", "assets/zhangde2.webp"],
-        position: { x: 13, y: 6.6, z: -8 }
+        position: { x: 5.2, y: 6.6, z: 9.4 }
     },
     ruilianlou: {
         name: "瑞莲楼",
@@ -1197,20 +1209,20 @@ const diaolouData = {
         features: "防御型碉楼设计，墙体至今保留抗战时期弹痕，历史痕迹清晰可见",
         story: "抗日战争时期重要防御据点，墙体弹痕是民族抗争历史的鲜活记忆，具有重要历史价值",
         images: ["assets/ruilian.webp", "assets/ruilian2.webp"],
-        position: { x: -1, y: 11.4, z: -12 }
+        position: { x: 17.8, y: 11.4, z: 1.1 }
     }
 };
 
 const viewPositions = {
-    overhead: { camera: { x: 0, y: 46, z: 0.1 }, target: { x: 0, y: 0, z: 0 } },
-    front:    { camera: { x: 0, y: 17, z: 34 }, target: { x: 0, y: 4, z: 0 } },
-    detail:   { camera: { x: 13, y: 11, z: 13 }, target: { x: 2, y: 5, z: 2 } }
+    overhead: { camera: { x: 0, y: 66, z: 0.1 }, target: { x: 0, y: 2, z: 0 } },
+    front:    { camera: { x: 0, y: 32, z: 46 }, target: { x: 0, y: 2, z: 0 } },
+    detail:   { camera: { x: 17.5, y: 15, z: 17.5 }, target: { x: 2, y: 6, z: 2 } }
 };
 
 const eraTimeline = {
     qing: {
-        camera: { x: 20, y: 22, z: 20 },
-        target: { x: 0, y: 0, z: 0 },
+        camera: { x: 27, y: 30, z: 27 },
+        target: { x: 0, y: 2, z: 0 },
         title: "清末建造",
         period: "1840—1911",
         image: "assets/timeline_qing.webp",
@@ -1219,8 +1231,8 @@ const eraTimeline = {
         architecture: "清末碉楼多为二至三层，采用青砖砌筑，结构坚固。建筑风格以中式为主，融合岭南传统建筑特色，注重防御功能，设有瞭望窗和射击孔。"
     },
     republic: {
-        camera: { x: 25, y: 13, z: 0 },
-        target: { x: 0, y: 4, z: 0 },
+        camera: { x: 34, y: 17.5, z: 0 },
+        target: { x: 0, y: 2, z: 0 },
         title: "民国鼎盛",
         period: "1912—1949",
         image: "assets/timeline_republic.webp",
@@ -1229,8 +1241,8 @@ const eraTimeline = {
         architecture: "民国碉楼呈现中西合璧风格，采用红砖与青砖交错砌筑，形成独特的斑马纹外墙。建筑装饰华丽，楼顶常有浮雕装饰，如鹰扬堂的雄鹰浮雕，彰显主人的远大志向。"
     },
     war: {
-        camera: { x: 0, y: 19, z: 24 },
-        target: { x: 0, y: 0, z: 0 },
+        camera: { x: 0, y: 26, z: 32 },
+        target: { x: 0, y: 2, z: 0 },
         title: "抗战时期",
         period: "1937—1945",
         image: "assets/timeline_war.webp",
@@ -1239,8 +1251,8 @@ const eraTimeline = {
         architecture: "战时碉楼注重防御功能，墙体加厚，窗户缩小并加装铁栅。部分碉楼设有地道连接，形成完整的防御体系。"
     },
     modern: {
-        camera: { x: -16, y: 11, z: 16 },
-        target: { x: 0, y: 3, z: 0 },
+        camera: { x: -22, y: 15, z: 22 },
+        target: { x: 0, y: 2, z: 0 },
         title: "近代闲置",
         period: "1949—2000",
         image: "assets/timeline_modern.webp",
@@ -1249,8 +1261,8 @@ const eraTimeline = {
         architecture: "这一时期碉楼基本保持原貌，但缺乏修缮。部分碉楼被用作仓库或杂物间，建筑价值未被充分认识。"
     },
     digital: {
-        camera: { x: 0, y: 33, z: 0 },
-        target: { x: 0, y: 0, z: 0 },
+        camera: { x: 0, y: 45, z: 0 },
+        target: { x: 0, y: 2, z: 0 },
         title: "数字化保护",
         period: "2025—至今",
         image: "assets/timeline_digital.webp",
@@ -1275,6 +1287,7 @@ let _v3 = null;               // 复用的 Vector3，避免每帧为每个热点
 
 /* 聚焦模式（逐楼鉴赏）状态 */
 let viewMode = 'overview';    // 'overview' 全村概览 | 'focus' 逐楼聚焦
+let overviewZoom = 1;         // 竖屏时把概览机位整体拉远的倍率
 let monumentsGroup = null;    // 全村体块容器
 const monumentsById = {};     // 数据键 → 体块 Group
 let focusSphere = null;       // 当前聚焦楼的包围球（相机取景用）
@@ -1284,6 +1297,18 @@ let focusSize   = null;       // 当前聚焦楼的包围盒尺寸（宽/高/深
 let needsRender = true;
 let cameraAnimating = false;
 function markDirty() { needsRender = true; }
+
+/* 竖屏时横向视野被压窄：放大 FOV 并把概览机位整体拉远，
+   保证五座楼在手机上也都能落在画面里；雾密度同步减弱，避免远景被雾吃掉。 */
+function updateOverviewZoom() {
+    const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+    overviewZoom = aspect >= 1.6 ? 1 : Math.min(2, 1.6 / aspect);
+    if (!camera) return;
+    camera.fov = 40 * (overviewZoom > 1 ? Math.min(1.6, Math.sqrt(overviewZoom)) : 1);
+    camera.updateProjectionMatrix();
+    if (viewMode === 'overview' && scene.fog) scene.fog.density = 0.006 / overviewZoom;
+    if (controls) { controls.maxDistance = 110 * overviewZoom; }
+}
 
 /* sRGB 色彩管理：GLB 的 PBR 材质按线性空间渲染，
    渲染器输出 sRGB，同时把本场景的固定色从 sRGB 转到线性，
@@ -1297,12 +1322,19 @@ function initMaterials() {
         body:   new THREE.MeshLambertMaterial({ color: srgb(0x2E2921) }),
         bodyAlt:new THREE.MeshLambertMaterial({ color: srgb(0x393226) }),
         trim:   new THREE.MeshLambertMaterial({ color: srgb(0x4C402C) }),
-        ground: new THREE.MeshLambertMaterial({ color: srgb(0x100F0E) }),
+        // 村落基底：地台 / 村道 / 中心空地 / 水塘 / 树
+        platform: new THREE.MeshLambertMaterial({ color: srgb(0x201C16) }),
+        road:     new THREE.MeshLambertMaterial({ color: srgb(0x241F18), side: THREE.DoubleSide }),
+        plaza:    new THREE.MeshLambertMaterial({ color: srgb(0x221E17) }),
+        pond:     new THREE.MeshLambertMaterial({ color: srgb(0x121A1C) }),
+        tree:     new THREE.MeshLambertMaterial({ color: srgb(0x1E241B) }),
+        trunk:    new THREE.MeshLambertMaterial({ color: srgb(0x231D16) }),
         // 铜色描边：整个场景的视觉主角，呼应「数字测绘」意象
         edge:    new THREE.LineBasicMaterial({ color: srgb(0xD9BC82), transparent: true, opacity: 0.72 }),
         edgeSoft:new THREE.LineBasicMaterial({ color: srgb(0xC6A66A), transparent: true, opacity: 0.3 }),
-        halo:   new THREE.MeshBasicMaterial({
-                    color: srgb(0xC6A66A), transparent: true, opacity: 0.2,
+        // 平铺在地上的铜色细圈（中心空地镶边）
+        ringFlat:new THREE.MeshBasicMaterial({
+                    color: srgb(0xC6A66A), transparent: true, opacity: 0.42,
                     side: THREE.DoubleSide, depthWrite: false
                 })
     };
@@ -1334,13 +1366,18 @@ function cylGeo(r1, r2, h, y, matKey) {
     m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), MAT.edge));
     return m;
 }
-// 建筑底座光环：像测绘台的定位圈
-function haloRing(r) {
-    const m = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.26, 80), MAT.halo);
-    m.rotation.x = -Math.PI / 2;
-    m.position.y = 0.03;
-    return m;
-}
+/* ── 村落总平面：五座楼在概览中的落位 ─────────────────────
+   默认机位在 (+X,+Z) 45° 方向，x+z 越大越靠近镜头。
+   最高的瑞莲楼放前排、最宽的飞机楼放后排，避免「近大远小」叠加造成比例失衡；
+   五座楼围合出村中心的圆形空地。落位经投影校验：俯瞰 / 正视 / 俯视三个机位下
+   五座楼的屏幕包围盒互不重叠，且全部留在安全框内。 */
+const SITE_POS = {
+    yingyangtang:   { x: -3.5,  z: -12.0 },
+    feijilou:       { x: -15.4, z: 7.4 },
+    zhangbaijiashu: { x: -16.2, z: -12.4 },
+    zhangdege:      { x: 5.2,   z: 9.4 },
+    ruilianlou:     { x: 17.8,  z: 1.1 }
+};
 
 /* ── 五座碉楼的数字化体块（占位模型） ──────────────────── */
 function buildMonuments() {
@@ -1351,8 +1388,7 @@ function buildMonuments() {
     yingyang.add(slab(5, 8, 5, 0, 'body'));
     for (let i = 0; i < 3; i++) yingyang.add(slab(5.16, 0.22, 5.16, 2.1 + i * 2.3, 'trim'));
     yingyang.add(coneGeo(3.7, 2.5, 9.25, 4, Math.PI / 4, 'trim'));
-    yingyang.add(haloRing(4.3));
-    yingyang.position.set(-12, 0, -8);
+    yingyang.position.set(SITE_POS.yingyangtang.x, 0, SITE_POS.yingyangtang.z);
     group.add(yingyang);
 
     // 飞机楼：机身狭长，两侧对称挑出机翼，平面呈飞机形
@@ -1364,8 +1400,7 @@ function buildMonuments() {
     wingR.position.set(3.0, 4.4, 0.7);
     feiji.add(wingL);
     feiji.add(wingR);
-    feiji.add(haloRing(4.6));
-    feiji.position.set(6, 0, 8);
+    feiji.position.set(SITE_POS.feijilou.x, 0, SITE_POS.feijilou.z);
     group.add(feiji);
 
     // 彰柏家塾：书塾体量 + 檐口 + 前院矮墙
@@ -1379,8 +1414,7 @@ function buildMonuments() {
     yardR.position.set(1.85, 0.36, 2.95);
     zhangbai.add(yardL);
     zhangbai.add(yardR);
-    zhangbai.add(haloRing(5.2));
-    zhangbai.position.set(-9, 0, 9);
+    zhangbai.position.set(SITE_POS.zhangbaijiashu.x, 0, SITE_POS.zhangbaijiashu.z);
     group.add(zhangbai);
 
     // 彰德阁：钟楼 —— 方塔 + 八棱钟室 + 尖顶
@@ -1388,16 +1422,14 @@ function buildMonuments() {
     zhangde.add(slab(3.4, 7, 3.4, 0, 'body'));
     zhangde.add(cylGeo(1.15, 1.5, 2.2, 8.1, 'trim'));
     zhangde.add(coneGeo(0.4, 1.5, 9.95, 8, 0, 'trim'));
-    zhangde.add(haloRing(3.4));
-    zhangde.position.set(13, 0, -8);
+    zhangde.position.set(SITE_POS.zhangdege.x, 0, SITE_POS.zhangdege.z);
     group.add(zhangde);
 
     // 瑞莲楼：最高、最简，平顶挑檐（防御型）
     const ruilian = new THREE.Group();
     ruilian.add(slab(4.2, 9, 4.2, 0, 'body'));
     ruilian.add(slab(5, 0.4, 5, 9.15, 'trim'));
-    ruilian.add(haloRing(4.0));
-    ruilian.position.set(-1, 0, -12);
+    ruilian.position.set(SITE_POS.ruilianlou.x, 0, SITE_POS.ruilianlou.z);
     group.add(ruilian);
 
     // 与 diaolouData 键一一对应：聚焦模式复用这些体块，退出时按 home 归位
@@ -1412,18 +1444,67 @@ function buildMonuments() {
     return group;
 }
 
-/* ── 地面：同心圆测绘台 ─────────────────────────────────── */
+/* ── 天空穹顶：竖向渐变，天顶偏暗、地平线泛起暖光 ─────────
+   用球面而非 scene.background 贴图，渐变才会跟着地平线走，
+   相机俯仰时不会变成一块屏幕空间的色块。 */
+function buildSky() {
+    const c = document.createElement('canvas');
+    c.width = 8; c.height = 256;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0.00, '#14110D');   // 天顶
+    grad.addColorStop(0.42, '#1D1812');
+    grad.addColorStop(0.50, '#2A231A');   // 地平线（与雾色一致）
+    grad.addColorStop(1.00, '#2A231A');   // 地平线以下
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 8, 256);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+
+    const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(330, 32, 24),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false })
+    );
+    dome.renderOrder = -1;
+    return dome;
+}
+
+/* ── 地面：测绘网格 + 同心圆测绘台 ───────────────────────── */
 function buildGround() {
     const g = new THREE.Group();
 
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), MAT.ground);
+    // 程序化网格贴图：一张贴图覆盖 8×8 单位（2×2 格，格距 4 单位）
+    const S = 512;
+    const c = document.createElement('canvas');
+    c.width = c.height = S;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#1A1712';
+    ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = 'rgba(198,166,106,0.2)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= 2; i++) {
+        const p = Math.round(i * S / 2);
+        ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, S); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(S, p); ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(260 / 8, 260 / 8);
+    tex.anisotropy = renderer ? renderer.capabilities.getMaxAnisotropy() : 1;
+
+    const plane = new THREE.Mesh(
+        new THREE.PlaneGeometry(260, 260),
+        new THREE.MeshLambertMaterial({ color: 0xffffff, map: tex })
+    );
     plane.rotation.x = -Math.PI / 2;
-    plane.position.y = -0.06;
+    plane.position.y = -0.18;   // 略低于地台顶面（y=0），让地台有厚度
     plane.receiveShadow = true;
     g.add(plane);
 
-    const ringMat = new THREE.LineBasicMaterial({ color: srgb(0xC6A66A), transparent: true, opacity: 0.18 });
-    const rayMat  = new THREE.LineBasicMaterial({ color: srgb(0xC6A66A), transparent: true, opacity: 0.07 });
+    const ringMat = new THREE.LineBasicMaterial({ color: srgb(0xC6A66A), transparent: true, opacity: 0.3 });
+    const rayMat  = new THREE.LineBasicMaterial({ color: srgb(0xC6A66A), transparent: true, opacity: 0.14 });
 
     [17, 28, 41].forEach((r) => {
         const pts = [];
@@ -1445,6 +1526,133 @@ function buildGround() {
     return g;
 }
 
+/* ── 村落基底：中心空地 / 村道 / 水塘 / 树 / 每栋楼的地台 ── */
+function buildVillageBase() {
+    const g = new THREE.Group();
+
+    // 中心空地：圆形铺地 + 铜色镶边
+    const plaza = new THREE.Mesh(new THREE.CircleGeometry(6.4, 72), MAT.plaza);
+    plaza.rotation.x = -Math.PI / 2;
+    plaza.position.y = -0.14;
+    plaza.receiveShadow = true;
+    g.add(plaza);
+    const plazaRing = new THREE.Mesh(new THREE.RingGeometry(6.4, 6.56, 96), MAT.ringFlat);
+    plazaRing.rotation.x = -Math.PI / 2;
+    plazaRing.position.y = -0.13;
+    g.add(plazaRing);
+
+    // 村道：折线带状面，法线统一朝上，避免绕序影响受光
+    function ribbon(points, width) {
+        const pos = [];
+        const half = width / 2;
+        for (let i = 0; i < points.length - 1; i++) {
+            const a = points[i], b = points[i + 1];
+            const dx = b.x - a.x, dz = b.z - a.z;
+            const len = Math.hypot(dx, dz) || 1;
+            const nx = -dz / len * half, nz = dx / len * half;
+            pos.push(
+                a.x + nx, 0, a.z + nz,  a.x - nx, 0, a.z - nz,  b.x + nx, 0, b.z + nz,
+                a.x - nx, 0, a.z - nz,  b.x - nx, 0, b.z - nz,  b.x + nx, 0, b.z + nz
+            );
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        const nrm = new Float32Array(pos.length);
+        for (let i = 1; i < nrm.length; i += 3) nrm[i] = 1;
+        geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+        const m = new THREE.Mesh(geo, MAT.road);
+        m.position.y = -0.15;
+        m.receiveShadow = true;
+        return m;
+    }
+
+    const roads = [
+        // 东西向主村道，穿过中心空地
+        { w: 2.4, pts: [{ x: -28, z: 0 }, { x: -14, z: 0 }, { x: 0, z: 0 }, { x: 12, z: 0 }, { x: 28, z: 0 }] },
+        // 南北向主村道
+        { w: 2.4, pts: [{ x: 0, z: 28 }, { x: 0, z: 12 }, { x: 0, z: 0 }, { x: 0, z: -10 }, { x: 0, z: -28 }] },
+        // 西侧环村支路：飞机楼 → 彰柏家塾 → 鹰扬堂
+        { w: 1.7, pts: [{ x: -15.4, z: 7.4 }, { x: -14, z: 0 }, { x: -16.2, z: -12.4 }, { x: -9, z: -13.2 }, { x: -3.5, z: -12 }] }
+    ];
+    roads.forEach((r) => g.add(ribbon(r.pts, r.w)));
+
+    // 水塘：村落东南角的椭圆水面
+    const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 48), MAT.pond);
+    pond.rotation.x = -Math.PI / 2;
+    pond.scale.set(6.2, 4.2, 1);
+    pond.position.set(13, -0.14, -12);
+    g.add(pond);
+
+    // 每栋楼一块 6×6 地台，顶面与模型基底齐平（y=0）
+    Object.keys(SITE_POS).forEach((key) => {
+        const p = SITE_POS[key];
+        const plat = new THREE.Mesh(new THREE.BoxGeometry(6, 0.18, 6), MAT.platform);
+        plat.position.set(p.x, -0.09, p.z);
+        plat.receiveShadow = true;
+        plat.add(new THREE.LineSegments(new THREE.EdgesGeometry(plat.geometry, 28), MAT.edgeSoft));
+        g.add(plat);
+    });
+
+    // 树：低模锥体 + 圆柱树干，沿村道两侧与村落外围分布
+    const rnd = seedRng(20261104);
+    const coneGeoShared = new THREE.ConeGeometry(1, 1, 6);
+    const trunkGeoShared = new THREE.CylinderGeometry(0.13, 0.17, 1, 6);
+    const spots = [];
+
+    function free(x, z) {
+        if (Math.hypot(x, z) < 8.6) return false;                     // 中心空地
+        for (const k in SITE_POS) {
+            if (Math.hypot(x - SITE_POS[k].x, z - SITE_POS[k].z) < 5.4) return false;   // 地台
+        }
+        if (Math.hypot((x - 13) / 7.4, (z + 12) / 5.4) < 1) return false;             // 水塘
+        return true;
+    }
+
+    // 沿村道两侧
+    roads.forEach((r) => {
+        for (let i = 0; i < r.pts.length - 1; i++) {
+            const a = r.pts[i], b = r.pts[i + 1];
+            const len = Math.hypot(b.x - a.x, b.z - a.z);
+            const dx = (b.x - a.x) / len, dz = (b.z - a.z) / len;
+            const n = Math.max(1, Math.floor(len / 4.2));
+            for (let j = 0; j < n; j++) {
+                const t = (j + 0.5) / n;
+                const side = (j % 2 === 0) ? 1 : -1;
+                const off = r.w / 2 + 1.5 + rnd() * 1.6;
+                const x = a.x + (b.x - a.x) * t - dz * off * side;
+                const z = a.z + (b.z - a.z) * t + dx * off * side;
+                if (free(x, z)) spots.push({ x: x, z: z });
+            }
+        }
+    });
+    // 村落外围
+    for (let i = 0; i < 60 && spots.length < 38; i++) {
+        const a = rnd() * Math.PI * 2;
+        const rad = 19 + rnd() * 12;
+        const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
+        if (free(x, z)) spots.push({ x: x, z: z });
+    }
+
+    spots.slice(0, 38).forEach((s) => {
+        const h = 2.3 + rnd() * 1.5;
+        const r = 0.85 + rnd() * 0.55;
+        const tree = new THREE.Group();
+        const crown = new THREE.Mesh(coneGeoShared, MAT.tree);
+        crown.scale.set(r, h, r);
+        crown.position.y = 0.75 + h / 2;
+        crown.castShadow = true;
+        const trunk = new THREE.Mesh(trunkGeoShared, MAT.trunk);
+        trunk.scale.set(1, 0.8, 1);
+        trunk.position.y = 0.4;
+        tree.add(crown);
+        tree.add(trunk);
+        tree.position.set(s.x, -0.18, s.z);
+        g.add(tree);
+    });
+
+    return g;
+}
+
 /* ── 初始化 ─────────────────────────────────────────────── */
 function init() {
     const container = document.getElementById('stage');
@@ -1454,12 +1662,14 @@ function init() {
     _v3 = new THREE.Vector3();
 
     scene = new THREE.Scene();
-    scene.background = srgb(0x0A0908);
-    // 指数雾：远处自然地隐入背景，营造展陈空间的纵深
-    scene.fog = new THREE.FogExp2(srgb(0x0A0908).getHex(), 0.0112);
+    scene.background = srgb(0x2A231A);
+    // 指数雾：远处自然地隐入地平线色，营造展陈空间的纵深
+    scene.fog = new THREE.FogExp2(srgb(0x2A231A).getHex(), 0.006);
+    scene.add(buildSky());
 
-    camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 400);
-    camera.position.set(27, 18, 27);
+    camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 400);
+    updateOverviewZoom();
+    camera.position.set(36 * overviewZoom, 22 * overviewZoom, 36 * overviewZoom);
 
     renderer = new THREE.WebGLRenderer({
         // 场景以铜色描边线为主要视觉语言，线条抗锯齿必须开启
@@ -1479,9 +1689,9 @@ function init() {
     controls.enableDamping = true;
     controls.dampingFactor = 0.055;
     controls.minDistance = 7;
-    controls.maxDistance = 78;
+    controls.maxDistance = 110;
     controls.maxPolarAngle = Math.PI * 0.495;   // 禁止转到地平线以下
-    controls.target.set(0, 4, 0);
+    controls.target.set(0, 2, 0);
     controls.update();
     // 阻尼衰减期间持续派发 change，配合按需渲染即可自动续帧
     controls.addEventListener('change', markDirty);
@@ -1507,15 +1717,16 @@ function init() {
     scene.add(rim);
 
     scene.add(buildGround());
+    scene.add(buildVillageBase());
     mountMonuments();
 
     setupUI();
     animate();
 
     // 开场：从远景缓缓推进到初始机位
-    const home = { x: 27, y: 18, z: 27 };
-    camera.position.set(50, 33, 50);
-    animateCamera(home, { x: 0, y: 4, z: 0 }, 1900);
+    const home = { x: 36 * overviewZoom, y: 22 * overviewZoom, z: 36 * overviewZoom };
+    camera.position.set(62 * overviewZoom, 40 * overviewZoom, 62 * overviewZoom);
+    animateCamera(home, { x: 0, y: 2, z: 0 }, 1900);
 }
 
 /* ── 模型加载 ───────────────────────────────────────────── */
@@ -1551,52 +1762,113 @@ function ensureMeshoptDecoder() {
     return meshoptPromise;
 }
 
-/* ── 真实模型加载（按楼登记，后台预载，失败静默回退体块） ── */
-const gltfCache = {};   // key → { state: 'loading'|'ready'|'failed', focusObj, overviewObj }
+/* ── 两阶段模型加载 ─────────────────────────────────────────
+   首屏只请求 models/lod/ 下的精简版（5 座合计约 1.7MB，完整版为 24.2MB），
+   概览里直接用精简版顶替占位体块；用户凑近看某座楼时才按需请求完整模型，
+   下载期间先显示精简版，完整版就绪后无缝替换。任一阶段失败都静默降级：
+   精简版失败 → 继续用占位体块；完整版失败 → 停留在精简版。 */
+const gltfCache = {};   // key → { lodState, fullState, lodOverviewObj, lodFocusObj, overviewObj, focusObj }
 
-function loadBuildingModels() {
+function gltfEntry(key) {
+    return gltfCache[key] || (gltfCache[key] = { lodState: 'idle', fullState: 'idle' });
+}
+
+// 载入一个 glb，统一打开阴影与贴图各向异性，返回场景根节点
+function loadGLB(url, onProgress) {
+    return Promise.all([ensureGLTFLoader(), ensureMeshoptDecoder()]).then(([, decoder]) => new Promise((resolve, reject) => {
+        const loader = new THREE.GLTFLoader();
+        if (decoder) loader.setMeshoptDecoder(decoder);
+        loader.load(url, (gltf) => {
+            const root = gltf.scene;
+            const maxAniso = renderer.capabilities.getMaxAnisotropy();
+            root.traverse((c) => {
+                if (c.isMesh) {
+                    c.castShadow = true;
+                    c.receiveShadow = true;
+                    if (c.material && c.material.map) c.material.map.anisotropy = maxAniso;
+                }
+            });
+            resolve(root);
+        }, onProgress, reject);
+    }));
+}
+
+// 概览当前该显示哪一版：完整版已就绪用完整版，否则用精简版，都没有则返回 null
+function overviewObjOf(key) {
+    const e = gltfCache[key];
+    if (!e) return null;
+    if (e.fullState === 'ready') return e.overviewObj;
+    if (e.lodState === 'ready') return e.lodOverviewObj;
+    return null;
+}
+
+// 聚焦当前该显示哪一版：完整版优先，其次精简版，都没有则返回 null（回退体块）
+function focusObjOf(key) {
+    const e = gltfCache[key];
+    if (!e) return null;
+    if (e.fullState === 'ready') return e.focusObj;
+    if (e.lodState === 'ready') return e.lodFocusObj;
+    return null;
+}
+
+// 首屏：只载入精简版
+function loadOverviewLODs() {
     Object.keys(BUILDING_MODELS).forEach((key) => {
-        if (gltfCache[key]) return;
         const cfg = BUILDING_MODELS[key];
-        gltfCache[key] = { state: 'loading' };
-        Promise.all([ensureGLTFLoader(), ensureMeshoptDecoder()]).then(([, decoder]) => {
-            const loader = new THREE.GLTFLoader();
-            if (decoder) loader.setMeshoptDecoder(decoder);
-            loader.load(cfg.url,
-                (gltf) => {
-                    const root = gltf.scene;
-                    const maxAniso = renderer.capabilities.getMaxAnisotropy();
-                    root.traverse((c) => {
-                        if (c.isMesh) {
-                            c.castShadow = true;
-                            c.receiveShadow = true;
-                            if (c.material && c.material.map) c.material.map.anisotropy = maxAniso;
-                        }
-                    });
-                    const entry = gltfCache[key];
-                    entry.state = 'ready';
-                    entry.focusObj = makeFocusInstance(root);
-                    entry.overviewObj = makeOverviewInstance(key, root, cfg);
-                    markDirty();
-                    // 概览：真模型替换该楼的占位体块
-                    if (viewMode === 'overview') {
-                        const ph = monumentsById[key];
-                        if (ph) ph.visible = false;
-                        entry.overviewObj.visible = true;
-                        refreshHotspotAnchors();   // 标签改挂到真模型屋顶
-                    }
-                    // 聚焦模式下恰好选中这座楼：立即换成真模型并重新取景
-                    if (viewMode === 'focus' && window.refreshFocus) window.refreshFocus();
-                },
-                (evt) => {
-                    // 载入进度显示在切换器副标题上
-                    if (evt && evt.total && window.updateScProgress) {
-                        window.updateScProgress(key, Math.round((evt.loaded / evt.total) * 100));
-                    }
-                },
-                () => { gltfCache[key].state = 'failed'; }
-            );
-        }).catch(() => { gltfCache[key].state = 'failed'; });
+        if (!cfg.lodUrl) return;
+        const entry = gltfEntry(key);
+        if (entry.lodState !== 'idle') return;
+        entry.lodState = 'loading';
+        loadGLB(cfg.lodUrl).then((root) => {
+            entry.lodState = 'ready';
+            entry.lodFocusObj = makeFocusInstance(root);
+            entry.lodOverviewObj = makeOverviewInstance(key, root, cfg);
+            markDirty();
+            // 概览：精简版替换该楼的占位体块
+            if (viewMode === 'overview') {
+                const ph = monumentsById[key];
+                if (ph) ph.visible = false;
+                entry.lodOverviewObj.visible = true;
+                refreshHotspotAnchors();   // 标签改挂到模型屋顶
+            }
+            // 聚焦模式下恰好选中这座楼：换成精简版并重新取景
+            if (viewMode === 'focus' && focusKey === key && window.refreshFocus) window.refreshFocus();
+        }).catch(() => { entry.lodState = 'failed'; });
+    });
+}
+
+// 聚焦某座楼时按需载入完整模型
+function ensureFullModel(key) {
+    const cfg = BUILDING_MODELS[key];
+    if (!cfg || !cfg.url) return;
+    const entry = gltfEntry(key);
+    if (entry.fullState !== 'idle') return;
+    entry.fullState = 'loading';
+    loadGLB(cfg.url, (evt) => {
+        // 载入进度显示在切换器副标题上
+        if (evt && evt.total && window.updateScProgress) {
+            window.updateScProgress(key, Math.round((evt.loaded / evt.total) * 100));
+        }
+    }).then((root) => {
+        entry.fullState = 'ready';
+        entry.focusObj = makeFocusInstance(root);
+        entry.overviewObj = makeOverviewInstance(key, root, cfg);
+        markDirty();
+        if (viewMode === 'focus' && focusKey === key && window.refreshFocus) {
+            window.refreshFocus();
+        } else if (viewMode === 'overview') {
+            // 用户已回到概览：概览也换成完整版
+            const ph = monumentsById[key];
+            if (ph) ph.visible = false;
+            if (entry.lodOverviewObj) entry.lodOverviewObj.visible = false;
+            entry.overviewObj.visible = true;
+            refreshHotspotAnchors();
+        }
+    }).catch(() => {
+        entry.fullState = 'failed';
+        if (viewMode === 'focus' && focusKey === key) {
+            $('scSub').textContent = (diaolouData[key].era || '') + ' · 精简模型（精细模型加载失败）';
+        }
     });
 }
 
@@ -1639,24 +1911,22 @@ function mountMonuments() {
     initHotspots();
     markDirty();
     setTimeout(hideBoot, 260);
-    loadBuildingModels();
+    loadOverviewLODs();
 }
 
 /* 热点锚点跟着「画面里真正显示的那一版建筑」走：
-   已载入真模型的楼用真模型包围盒，仍是体块的楼用体块。
-   竖直方向取立面上部（约 62% 高）而不是屋顶上空，否则俯视时标签会飘到后面更高的楼上。 */
+   已载入模型的楼用模型包围盒，仍是体块的楼用体块。
+   锚点取屋顶上方 0.6 单位，标签再用引线悬在锚点上方，不再压在墙面上。 */
 function refreshHotspotAnchors() {
     if (viewMode !== 'overview') return;
     Object.keys(diaolouData).forEach((key) => {
         const item = diaolouData[key];
-        const e = gltfCache[key];
-        const obj = (e && e.state === 'ready' && e.overviewObj) ? e.overviewObj : monumentsById[key];
+        const obj = overviewObjOf(key) || monumentsById[key];
         if (!obj) return;
         const box = new THREE.Box3().setFromObject(obj);
         if (box.isEmpty()) return;
         const c = box.getCenter(new THREE.Vector3());
-        const h = box.max.y - box.min.y;
-        item.position = { x: c.x, y: box.min.y + h * 0.62, z: c.z };
+        item.position = { x: c.x, y: box.max.y + 0.6, z: c.z };
     });
     markDirty();
 }
@@ -1667,14 +1937,15 @@ function applyFocusVisual(key) {
     Object.keys(gltfCache).forEach((k) => {
         const e = gltfCache[k];
         if (e.focusObj) e.focusObj.visible = false;
+        if (e.lodFocusObj) e.lodFocusObj.visible = false;
     });
     monumentsGroup.children.forEach((ch) => { ch.visible = false; });
 
-    const entry = gltfCache[key];
-    if (entry && entry.state === 'ready') {
-        entry.focusObj.visible = true;
+    const obj = focusObjOf(key);
+    if (obj) {
+        obj.visible = true;
     } else {
-        // 真模型未就绪/失败：以占位体块居中顶替
+        // 精简版也未就绪/失败：以占位体块居中顶替
         const m = monumentsById[key];
         if (m) { m.visible = true; m.position.set(0, 0, 0); }
     }
@@ -1685,11 +1956,16 @@ function exitFocusVisual() {
     Object.keys(gltfCache).forEach((k) => {
         const e = gltfCache[k];
         if (e.focusObj) e.focusObj.visible = false;
+        if (e.lodFocusObj) e.lodFocusObj.visible = false;
     });
     monumentsGroup.children.forEach((ch) => { ch.visible = true; });
-    // 已有真模型的楼，概览中继续隐藏其占位体块
+    // 已有模型的楼，概览中继续隐藏其占位体块，且只显示当前该显示的那一版
     Object.keys(gltfCache).forEach((k) => {
-        if (gltfCache[k].state === 'ready') {
+        const e = gltfCache[k];
+        const obj = overviewObjOf(k);
+        if (e.lodOverviewObj) e.lodOverviewObj.visible = (obj === e.lodOverviewObj);
+        if (e.overviewObj) e.overviewObj.visible = (obj === e.overviewObj);
+        if (obj) {
             const ph = monumentsById[k];
             if (ph) ph.visible = false;
         }
@@ -1708,7 +1984,9 @@ function computeFocusSphere() {
     let obj = null;
     Object.keys(gltfCache).some((k) => {
         const e = gltfCache[k];
-        if (e.state === 'ready' && e.focusObj && e.focusObj.visible) { obj = e.focusObj; return true; }
+        const f = (e.focusObj && e.focusObj.visible) ? e.focusObj
+                : (e.lodFocusObj && e.lodFocusObj.visible) ? e.lodFocusObj : null;
+        if (f) { obj = f; return true; }
         return false;
     });
     if (!obj) {
@@ -1729,7 +2007,9 @@ function focusSafeBand() {
     const header = document.querySelector('.topbar');
     const sc = document.getElementById('showcase');
     const topPx = (header ? header.offsetHeight : 72) + 14;
-    const botPx = (sc && !sc.hidden ? sc.offsetHeight : 0) + 18;
+    // 底部按切换器的真实顶边留白（顶边 + 16px），楼体门洞不会被压住
+    let botPx = 18;
+    if (sc && !sc.hidden) botPx = Math.max(0, vh - sc.getBoundingClientRect().top) + 16;
     return {
         top: 1 - (2 * topPx) / vh,
         bottom: -1 + (2 * botPx) / vh
@@ -1831,6 +2111,7 @@ function updateHotspotPositions() {
     if (!camera || !_v3) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const placed = [];
 
     for (let i = 0; i < hotspotElements.length; i++) {
         const el = hotspotElements[i];
@@ -1838,11 +2119,23 @@ function updateHotspotPositions() {
         _v3.set(p.x, p.y, p.z).project(camera);
 
         const visible = _v3.z < 1;
-        el.style.display = visible ? 'flex' : 'none';
+        el.style.display = visible ? 'block' : 'none';
         if (!visible) continue;
 
-        el.style.left = (_v3.x * 0.5 + 0.5) * w + 'px';
-        el.style.top  = (-_v3.y * 0.5 + 0.5) * h + 'px';
+        const x = (_v3.x * 0.5 + 0.5) * w;
+        const y = (-_v3.y * 0.5 + 0.5) * h;
+
+        // 标签互相重叠时把后一个再往上顶（竖向避让），引线随之拉长
+        let lift = 0;
+        for (let j = 0; j < placed.length; j++) {
+            const dy = Math.abs(placed[j].y - y);
+            if (Math.abs(placed[j].x - x) < 92 && dy < 34) lift = Math.max(lift, 34 - dy);
+        }
+        placed.push({ x: x, y: y - lift });
+
+        el.style.left = x + 'px';
+        el.style.top  = y + 'px';
+        el.style.setProperty('--lift', lift + 'px');
     }
 }
 
@@ -1889,8 +2182,18 @@ let resizeTimer = null;
 function handleResize() {
     if (!camera || !renderer) return;
     camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
+    updateOverviewZoom();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    applyViewOffset();   // 抽屉开着时重新按新宽度偏移场景
+    // 概览模式下倍率变了：重新落到当前预设机位
+    if (viewMode === 'overview') {
+        const v = getViewPositions()[activeView];
+        if (v) {
+            camera.position.set(v.camera.x, v.camera.y, v.camera.z);
+            controls.target.set(v.target.x, v.target.y, v.target.z);
+            controls.update();
+        }
+    }
     // 聚焦模式下宽高比变了，取景距离也要跟着变，否则竖屏会裁掉两侧
     if (viewMode === 'focus' && focusSphere) {
         computeFocusSphere();
@@ -1954,11 +2257,11 @@ const showcase = $('showcase');
 
 function updateScProgress(key, pct) {
     if (viewMode === 'focus' && focusKey === key) {
-        $('scSub').textContent = '真实模型载入中 ' + pct + '%';
+        $('scSub').textContent = '精细模型载入中 ' + pct + '%';
     }
 }
 
-// 真模型异步就绪后：若正聚焦该楼，立即换模型并重新取景
+// 模型异步就绪后：若正聚焦该楼，立即换模型并重新取景
 function refreshFocus() {
     if (viewMode !== 'focus' || !focusKey) return;
     applyFocusVisual(focusKey);
@@ -1967,10 +2270,16 @@ function refreshFocus() {
     if (v) animateCamera(v.camera, v.target, 900);
     syncFocusDistances();
     const d = diaolouData[focusKey];
-    if (gltfCache[focusKey] && gltfCache[focusKey].state === 'ready') {
+    const e = gltfCache[focusKey];
+    if (e && e.fullState === 'ready') {
         $('scSub').textContent = (d.era || '') + ' · 实景三维模型';
+    } else if (e && e.lodState === 'ready') {
+        $('scSub').textContent = (d.era || '') + ' · 精简模型 · 精细模型载入中…';
     }
 }
+
+window.updateScProgress = updateScProgress;
+window.refreshFocus = refreshFocus;
 
 function syncFocusDistances() {
     if (viewMode === 'focus' && focusSphere) {
@@ -1983,9 +2292,20 @@ function syncFocusDistances() {
     }
 }
 
-// 视角芯片取景：聚焦模式按当前楼包围盒动态计算，概览沿用固定机位
+// 视角芯片取景：聚焦模式按当前楼包围盒动态计算，概览沿用固定机位（竖屏按倍率拉远）
 function getViewPositions() {
-    if (viewMode !== 'focus' || !focusSphere) return viewPositions;
+    if (viewMode !== 'focus' || !focusSphere) {
+        const z = overviewZoom;
+        const out = {};
+        Object.keys(viewPositions).forEach((k) => {
+            const v = viewPositions[k];
+            out[k] = {
+                camera: { x: v.camera.x * z, y: v.camera.y * z, z: v.camera.z * z },
+                target: { x: v.target.x, y: v.target.y, z: v.target.z }
+            };
+        });
+        return out;
+    }
     const c = focusSphere.center;
     const s = focusSize || { x: 6, y: 6, z: 6 };
 
@@ -2009,9 +2329,12 @@ function getViewPositions() {
 function focusOn(key) {
     focusKey = key;
     const d = diaolouData[key];
+    ensureFullModel(key);   // 凑近看这座楼时才请求完整模型
     const entry = gltfCache[key];
-    const tag = entry && entry.state === 'ready' ? '实景三维模型'
-              : entry && entry.state === 'loading' ? '真实模型载入中…'
+    const tag = entry && entry.fullState === 'ready' ? '实景三维模型'
+              : entry && entry.fullState === 'loading' ? '精细模型载入中…'
+              : entry && entry.fullState === 'failed' ? '精简模型 · 精细模型加载失败'
+              : entry && entry.lodState === 'ready' ? '精简模型 · 精细模型载入中…'
               : '数字体块 · 精细模型整理中';
     $('scName').textContent = d.short || d.name;
     $('scSub').textContent = (d.era || '') + ' · ' + tag;
@@ -2040,7 +2363,7 @@ function enterFocus(key) {
     $('btnFocus').classList.add('is-on');
     $('btnFocus').setAttribute('aria-pressed', 'true');
     $('btnFocusLabel').textContent = '返回全景';
-    scene.fog.density = 0.0085;   // 聚焦单楼时减弱雾，让近景更通透
+    scene.fog.density = 0.0045;   // 聚焦单楼时减弱雾，让近景更通透
     setActiveView('front');       // 先给整体正面，用户再切俯瞰/细节
     focusOn(key || 'feijilou');
     dismissHint();
@@ -2056,10 +2379,10 @@ function exitFocus() {
     $('btnFocus').classList.remove('is-on');
     $('btnFocus').setAttribute('aria-pressed', 'false');
     $('btnFocusLabel').textContent = '逐楼鉴赏';
-    scene.fog.density = 0.0112;
+    scene.fog.density = 0.006 / overviewZoom;
     exitFocusVisual();
     syncFocusDistances();
-    animateCamera({ x: 23, y: 15.5, z: 23 }, { x: 0, y: 4, z: 0 }, 1100);
+    animateCamera({ x: 33 * overviewZoom, y: 20 * overviewZoom, z: 33 * overviewZoom }, { x: 0, y: 2, z: 0 }, 1100);
 }
 
 /* ── 视图切换 ───────────────────────────────────────────── */
@@ -2069,6 +2392,20 @@ function showView(name) {
     });
 }
 
+/* 抽屉打开时把三维场景整体左移半个抽屉宽度，
+   让五栋楼都落在剩余可视区内，而不是被面板盖住右侧楼栋。
+   窄屏抽屉占满整屏，不做偏移。热点投影走同一投影矩阵，无需额外处理。 */
+function applyViewOffset() {
+    if (!camera) return;
+    const w = window.innerWidth, h = window.innerHeight;
+    if (drawerIsOpen && w > 900) {
+        camera.setViewOffset(w, h, (drawer.offsetWidth || 0) / 2, 0, w, h);
+    } else {
+        camera.clearViewOffset();
+    }
+    markDirty();
+}
+
 function openDrawer() {
     if (drawerIsOpen) return;
     drawerIsOpen = true;
@@ -2076,6 +2413,7 @@ function openDrawer() {
     drawer.setAttribute('aria-hidden', 'false');
     // 窄屏抽屉占满整屏，需要遮罩把三维场景压暗
     if (window.innerWidth <= 900) scrim.classList.add('is-on');
+    applyViewOffset();
 }
 
 function closeDrawer() {
@@ -2084,6 +2422,7 @@ function closeDrawer() {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     scrim.classList.remove('is-on');
+    applyViewOffset();
 
     // 收起时回到档案首页，下次打开不会停在某个详情里
     detailEntry = null;
@@ -2339,15 +2678,18 @@ function seedRng(seed) {
     };
 }
 
-// 铜色分级：权重越高越亮，形成由中心向外的明度衰减
+// 铜色分级：权重越高越亮，形成由中心向外的明度衰减；最低一档也用 --txt-2，保证对比度
 function cloudTone(n) {
     if (n >= 0.88) return ['#E4CB95', 1];
     if (n >= 0.66) return ['#C6A66A', 0.96];
-    if (n >= 0.44) return ['#A79E8F', 0.84];
-    return ['#7A7367', 0.74];
+    return ['#A79E8F', 0.9];
 }
 
 function cloudLayout(items, W, H, o) {
+    // 限制最大词数：只保留权重最高的若干个，避免挤成一团
+    if (o.limit && items.length > o.limit) {
+        items = items.slice().sort((a, b) => b.w - a.w).slice(0, o.limit);
+    }
     const ws = items.map((i) => i.w);
     const lo = Math.min.apply(null, ws);
     const hi = Math.max.apply(null, ws);
@@ -2373,8 +2715,8 @@ function cloudLayout(items, W, H, o) {
 
     for (let k = 0; k < list.length; k++) {
         const it = list[k];
-        const tw = it.t.length * it.size;          // 纯 CJK：1 字 ≈ 1 em
-        const th = it.size * 1.02;
+        const tw = it.t.length * it.size * 1.1;   // 纯 CJK：1 字 ≈ 1 em，再留出 letter-spacing
+        const th = it.size * 1.08;
         const bw = it.rot ? th : tw;
         const bh = it.rot ? tw : th;
         // 按秩分配的均布半径：每个词从各自的环带起步，碰撞时再沿螺旋外扩
@@ -2464,16 +2806,16 @@ function renderCloud(hostId, items, o) {
 
 function initClouds() {
     renderCloud('tagCloud', TAG_CLOUD, {
-        w: 374, h: 255, min: 12, max: 26.5, gap: 5,
-        fill: 0.88, spacing: 22, sx: 1, sy: 0.76, rotShare: 0.18,
+        w: 374, h: 255, min: 13, max: 26, gap: 7, limit: 14,
+        fill: 0.9, spacing: 22, sx: 1, sy: 0.76, rotShare: 0.18,
         seed: 20260927, hintId: 'cloudHint',
         label: '侨乡文化标签词云，按词频从大到小'
     });
     const cnt = document.getElementById('cloudCount');
-    if (cnt) cnt.textContent = TAG_CLOUD.length + ' 项';
+    if (cnt) cnt.textContent = Math.min(TAG_CLOUD.length, 14) + ' 项';
 
     renderCloud('qiaopiCloud', QIAOPI_CLOUD, {
-        w: 374, h: 150, min: 15.5, max: 28, gap: 4,
+        w: 374, h: 150, min: 15, max: 27, gap: 6,
         fill: 0.94, spacing: 22, sx: 1, sy: 0.4, rotShare: 0.1,
         seed: 19321940, hintId: 'qiaopiHint',
         label: '侨批高频词云，按词频从大到小'
@@ -2501,7 +2843,8 @@ function setupUI() {
             node.classList.add('is-on');
             const d = eraTimeline[node.dataset.era];
             if (!d) return;
-            animateCamera(d.camera, d.target);
+            const z = overviewZoom;
+            animateCamera({ x: d.camera.x * z, y: d.camera.y * z, z: d.camera.z * z }, d.target);
             openDetail('era', d);
             dismissHint();
         });
@@ -2523,6 +2866,9 @@ function setupUI() {
     $('scPrev').addEventListener('click', stepFocus(-1));
     $('scNext').addEventListener('click', stepFocus(1));
     $('scMain').addEventListener('click', () => {
+        if (focusKey) openDetail('diaolou', diaolouData[focusKey]);
+    });
+    $('scFile').addEventListener('click', () => {
         if (focusKey) openDetail('diaolou', diaolouData[focusKey]);
     });
 
