@@ -12,7 +12,9 @@
 | 访问日志 | `/www/wwwlogs/diaolou.log` |
 | 错误日志 | `/www/wwwlogs/diaolou.error.log` |
 
-目录结构：`index.html`、`vendor/`（three.js + 控件 + Meshopt 解码器，共 4 个文件）、`models/`（5 个 glb，合计 23.7MB）、`assets/`（18 张 webp），共 28 个文件，约 25MB。
+目录结构：`index.html`、`vendor/`（three.js + 控件 + Meshopt 解码器，共 4 个文件）、`models/`（5 个完整 glb，合计 23.7MB）、`models/lod/`（5 个精简 glb，合计 1.7MB）、`assets/`（18 张 webp），站点约 30MB。
+
+首屏两阶段加载（2026-12-04 更新）：概览先只请求 `models/lod/` 精简版（合计约 1.7MB），聚焦某座楼时才按需加载完整模型，大幅降低首屏等待。任一阶段失败静默降级。
 
 模型经 Meshopt 几何压缩 + 1024px WebP 纹理（2026-10-23 更换鹰扬堂 V13 高模：88MB → 8.5MB）。彰德阁为纯色材质无贴图，Blender 5.0.1 导出 → 剔除 Studio_Ground 地面 → meshopt 压缩（38.5MB → 3.3MB，2026-11-04）。客户端需先加载 `vendor/meshopt_decoder.js` 并 `loader.setMeshoptDecoder()`，缺这一步模型会解码失败并回退成体块。
 
