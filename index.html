@@ -1102,9 +1102,9 @@ body.mode-focus .timeline{display:none}
      故 rotY≈+45° 让正面朝向观众，而不是把后墙对着镜头
    - 聚焦（逐楼鉴赏）模式恒按真实尺度 1:1 展示 */
 const BUILDING_MODELS = {
-    feijilou:      { url: 'models/feijilou.glb',      lodUrl: 'models/lod/feijilou.glb?v=20261204',      overviewScale: 0.30, rotY: Math.PI * 0.25 },
-    yingyangtang:  { url: 'models/yingyangtang.glb',  lodUrl: 'models/lod/yingyangtang.glb?v=20261204',  overviewScale: 0.55, rotY: Math.PI * 0.25 },
-    zhangbaijiashu:{ url: 'models/zhangbaijiashu.glb',lodUrl: 'models/lod/zhangbaijiashu.glb?v=20261204',overviewScale: 0.62, rotY: Math.PI * 0.25 },
+    feijilou:      { url: 'models/feijilou.glb',      lodUrl: 'models/lod/feijilou.glb?v=20261204',      overviewScale: 0.31, rotY: Math.PI * 0.25 },
+    yingyangtang:  { url: 'models/yingyangtang.glb',  lodUrl: 'models/lod/yingyangtang.glb?v=20261204',  overviewScale: 0.70, rotY: Math.PI * 0.25 },
+    zhangbaijiashu:{ url: 'models/zhangbaijiashu.glb',lodUrl: 'models/lod/zhangbaijiashu.glb?v=20261204',overviewScale: 0.70, rotY: Math.PI * 0.25 },
     ruilianlou:    { url: 'models/ruilianlou.glb?v=20261101', lodUrl: 'models/lod/ruilianlou.glb?v=20261204', overviewScale: 0.5, rotY: Math.PI * 0.25 },
     zhangdege:     { url: 'models/zhangdege.glb', lodUrl: 'models/lod/zhangdege.glb?v=20261204', overviewScale: 0.38, rotY: Math.PI * 0.12 }
 };
@@ -1322,13 +1322,11 @@ function initMaterials() {
         body:   new THREE.MeshLambertMaterial({ color: srgb(0x2E2921) }),
         bodyAlt:new THREE.MeshLambertMaterial({ color: srgb(0x393226) }),
         trim:   new THREE.MeshLambertMaterial({ color: srgb(0x4C402C) }),
-        // 村落基底：地台 / 村道 / 中心空地 / 水塘 / 树
+        // 村落基底：地台 / 村道 / 中心空地 / 水塘
         platform: new THREE.MeshLambertMaterial({ color: srgb(0x201C16) }),
         road:     new THREE.MeshLambertMaterial({ color: srgb(0x241F18), side: THREE.DoubleSide }),
         plaza:    new THREE.MeshLambertMaterial({ color: srgb(0x221E17) }),
         pond:     new THREE.MeshLambertMaterial({ color: srgb(0x121A1C) }),
-        tree:     new THREE.MeshLambertMaterial({ color: srgb(0x1E241B) }),
-        trunk:    new THREE.MeshLambertMaterial({ color: srgb(0x231D16) }),
         // 铜色描边：整个场景的视觉主角，呼应「数字测绘」意象
         edge:    new THREE.LineBasicMaterial({ color: srgb(0xD9BC82), transparent: true, opacity: 0.72 }),
         edgeSoft:new THREE.LineBasicMaterial({ color: srgb(0xC6A66A), transparent: true, opacity: 0.3 }),
@@ -1593,63 +1591,6 @@ function buildVillageBase() {
         g.add(plat);
     });
 
-    // 树：低模锥体 + 圆柱树干，沿村道两侧与村落外围分布
-    const rnd = seedRng(20261104);
-    const coneGeoShared = new THREE.ConeGeometry(1, 1, 6);
-    const trunkGeoShared = new THREE.CylinderGeometry(0.13, 0.17, 1, 6);
-    const spots = [];
-
-    function free(x, z) {
-        if (Math.hypot(x, z) < 8.6) return false;                     // 中心空地
-        for (const k in SITE_POS) {
-            if (Math.hypot(x - SITE_POS[k].x, z - SITE_POS[k].z) < 5.4) return false;   // 地台
-        }
-        if (Math.hypot((x - 13) / 7.4, (z + 12) / 5.4) < 1) return false;             // 水塘
-        return true;
-    }
-
-    // 沿村道两侧
-    roads.forEach((r) => {
-        for (let i = 0; i < r.pts.length - 1; i++) {
-            const a = r.pts[i], b = r.pts[i + 1];
-            const len = Math.hypot(b.x - a.x, b.z - a.z);
-            const dx = (b.x - a.x) / len, dz = (b.z - a.z) / len;
-            const n = Math.max(1, Math.floor(len / 4.2));
-            for (let j = 0; j < n; j++) {
-                const t = (j + 0.5) / n;
-                const side = (j % 2 === 0) ? 1 : -1;
-                const off = r.w / 2 + 1.5 + rnd() * 1.6;
-                const x = a.x + (b.x - a.x) * t - dz * off * side;
-                const z = a.z + (b.z - a.z) * t + dx * off * side;
-                if (free(x, z)) spots.push({ x: x, z: z });
-            }
-        }
-    });
-    // 村落外围
-    for (let i = 0; i < 60 && spots.length < 38; i++) {
-        const a = rnd() * Math.PI * 2;
-        const rad = 19 + rnd() * 12;
-        const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
-        if (free(x, z)) spots.push({ x: x, z: z });
-    }
-
-    spots.slice(0, 38).forEach((s) => {
-        const h = 2.3 + rnd() * 1.5;
-        const r = 0.85 + rnd() * 0.55;
-        const tree = new THREE.Group();
-        const crown = new THREE.Mesh(coneGeoShared, MAT.tree);
-        crown.scale.set(r, h, r);
-        crown.position.y = 0.75 + h / 2;
-        crown.castShadow = true;
-        const trunk = new THREE.Mesh(trunkGeoShared, MAT.trunk);
-        trunk.scale.set(1, 0.8, 1);
-        trunk.position.y = 0.4;
-        tree.add(crown);
-        tree.add(trunk);
-        tree.position.set(s.x, -0.18, s.z);
-        g.add(tree);
-    });
-
     return g;
 }
 
@@ -1811,15 +1752,15 @@ function focusObjOf(key) {
     return null;
 }
 
-// 首屏：只载入精简版
+// 首屏：只载入精简版；精简版全部就绪后，再后台静默载入完整模型
 function loadOverviewLODs() {
-    Object.keys(BUILDING_MODELS).forEach((key) => {
+    const keys = Object.keys(BUILDING_MODELS).filter((key) => BUILDING_MODELS[key].lodUrl);
+    const tasks = keys.map((key) => {
         const cfg = BUILDING_MODELS[key];
-        if (!cfg.lodUrl) return;
         const entry = gltfEntry(key);
-        if (entry.lodState !== 'idle') return;
+        if (entry.lodState !== 'idle') return Promise.resolve();
         entry.lodState = 'loading';
-        loadGLB(cfg.lodUrl).then((root) => {
+        return loadGLB(cfg.lodUrl).then((root) => {
             entry.lodState = 'ready';
             entry.lodFocusObj = makeFocusInstance(root);
             entry.lodOverviewObj = makeOverviewInstance(key, root, cfg);
@@ -1834,6 +1775,11 @@ function loadOverviewLODs() {
             // 聚焦模式下恰好选中这座楼：换成精简版并重新取景
             if (viewMode === 'focus' && focusKey === key && window.refreshFocus) window.refreshFocus();
         }).catch(() => { entry.lodState = 'failed'; });
+    });
+
+    // 全部精简版就绪后才开始拉完整版，避免两者抢带宽拖慢首屏
+    Promise.all(tasks).then(() => {
+        keys.forEach((key) => ensureFullModel(key));
     });
 }
 
@@ -2109,6 +2055,7 @@ function initHotspots() {
 
 function updateHotspotPositions() {
     if (!camera || !_v3) return;
+    camera.updateMatrixWorld();   // 用当前机位投影，避免标签滞后于相机
     const w = window.innerWidth;
     const h = window.innerHeight;
     const placed = [];
@@ -2161,7 +2108,7 @@ function animateCamera(targetCamera, targetLookAt, duration) {
         controls.target.z = fromTgt.z + (targetLookAt.z - fromTgt.z) * e;
 
         if (p < 1) requestAnimationFrame(step);
-        else cameraAnimating = false;
+        else { cameraAnimating = false; markDirty(); }   // 收尾再渲染一帧，保证标签落在最终机位
     }
     step();
 }
